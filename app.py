@@ -182,7 +182,7 @@ with gr.Blocks(title="OpenAI Audio Chat App") as app:
                 text_submit = gr.Button("Generate Response")
             
             with gr.Column():
-                text_output = gr.Textbox(label="AI Response (Text)", lines=5)
+                text_output = gr.Textbox(label="AI Response (Checks Error)", lines=5)
                 audio_output = gr.Audio(label="AI Response (Audio)")
                 transcribed_output = gr.Textbox(label="Transcription of Audio Response", lines=3)
         
@@ -228,7 +228,7 @@ with gr.Blocks(title="OpenAI Audio Chat App") as app:
                 audio_submit = gr.Button("Process Audio & Generate Response")
             
             with gr.Column():
-                audio_text_output = gr.Textbox(label="AI Response (Text)", lines=5)
+                audio_text_output = gr.Textbox(label="AI Response (Checks Error)", lines=5)
                 audio_audio_output = gr.Audio(label="AI Response (Audio)")
                 audio_transcribed_output = gr.Textbox(label="Transcription of Audio Response", lines=3)
                 input_transcription = gr.Textbox(label="Transcription of Input Audio", lines=3)
