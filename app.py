@@ -32,8 +32,8 @@ def process_text_input(api_key, text_prompt, selected_voice):
         with open(temp_path, "wb") as f:
             f.write(wav_bytes)
         
-        # Get the text response
-        text_response = completion.choices[0].message.content
+        # Get the text response - fix to retrieve text content properly
+        text_response = completion.choices[0].message.content[0].text
         
         return text_response, temp_path
     except Exception as e:
@@ -89,8 +89,8 @@ def process_audio_input(api_key, audio_path, text_prompt, selected_voice):
         with open(temp_path, "wb") as f:
             f.write(wav_bytes)
         
-        # Get the text response
-        text_response = completion.choices[0].message.content
+        # Get the text response - fix to retrieve text content properly
+        text_response = completion.choices[0].message.content[0].text
         
         return text_response, temp_path
     except Exception as e:
@@ -118,9 +118,9 @@ def use_example_audio():
     return audio_path
 
 # Create Gradio Interface
-with gr.Blocks(title="OpenAI Audio Chat App") as app:
-    gr.Markdown("# OpenAI Audio Chat App")
-    gr.Markdown("Interact with GPT-4o audio model through text and audio inputs")
+with gr.Blocks(title="VoxTalk") as app:
+    gr.Markdown("# VoxTalk")
+    gr.Markdown("*Voice-to-voice AI interaction platform*")
     
     # API Key input (used across all tabs)
     api_key = gr.Textbox(
@@ -219,7 +219,10 @@ with gr.Blocks(title="OpenAI Audio Chat App") as app:
                 with open(temp_path, "wb") as f:
                     f.write(wav_bytes)
                 
-                return f"Sample generated with voice: {voice_type}", temp_path
+                # Fix to retrieve text content properly
+                text_response = completion.choices[0].message.content[0].text
+                
+                return f"Sample: {text_response}", temp_path
             except Exception as e:
                 return f"Error: {str(e)}", None
         
