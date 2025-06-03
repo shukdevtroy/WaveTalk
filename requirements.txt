@@ -1,3 +1,5 @@
 openai
 requests
+pycryptodome 
+python-dotenv
 
